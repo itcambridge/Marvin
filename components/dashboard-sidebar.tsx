@@ -28,51 +28,39 @@ export default function DashboardSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <Layers />
-                <span>Dashboard</span>
-              </a>
+            <SidebarMenuButton isActive className="text-white hover:bg-purple-800">
+              <Layers />
+              <span>Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <History />
-                <span>Logs</span>
-              </a>
+            <SidebarMenuButton className="text-white hover:bg-purple-800">
+              <History />
+              <span>Logs</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <Music />
-                <span>Music Content</span>
-              </a>
+            <SidebarMenuButton className="text-white hover:bg-purple-800">
+              <Music />
+              <span>Music Content</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <Users />
-                <span>Agents</span>
-              </a>
+            <SidebarMenuButton className="text-white hover:bg-purple-800">
+              <Users />
+              <span>Agents</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <BarChart3 />
-                <span>Analytics</span>
-              </a>
+            <SidebarMenuButton className="text-white hover:bg-purple-800">
+              <BarChart3 />
+              <span>Analytics</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild>
-              <a href="#" className="text-white hover:bg-purple-800">
-                <Vote />
-                <span>Governance</span>
-              </a>
+            <SidebarMenuButton className="text-white hover:bg-purple-800">
+              <Vote />
+              <span>Governance</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
