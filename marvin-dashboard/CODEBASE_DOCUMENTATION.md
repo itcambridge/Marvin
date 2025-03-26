@@ -1,0 +1,223 @@
+# Marvin Dashboard Documentation
+
+## Project Overview
+The Marvin Dashboard is a comprehensive web application built for The Push Collective, designed to manage and monitor AI agents, music content, analytics, and governance. The dashboard provides real-time insights, task management, and detailed analytics across multiple platforms.
+
+## Tech Stack
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Supabase
+- **Authentication**: Supabase Auth
+- **Charts**: Recharts
+- **UI Components**: Shadcn/ui
+
+## Project Structure
+
+```
+marvin-dashboard/
+├── app/                    # Next.js app directory (App Router)
+│   ├── agents/            # Agent management interface
+│   ├── analytics/         # Analytics and metrics dashboard
+│   ├── logs/             # System logs and activity tracking
+│   ├── music/            # Music content management
+│   ├── layout.tsx        # Root layout component
+│   └── globals.css       # Global styles
+├── components/            # Reusable UI components
+├── lib/                   # Utility functions and shared logic
+├── public/               # Static assets
+└── scripts/              # Build and setup scripts
+```
+
+## Core Features
+
+### 1. Dashboard Overview
+- Real-time activity feed
+- Agent status monitoring
+- Quick access to key metrics
+- Navigation to all major sections
+
+### 2. Agent Management
+- Agent status tracking
+- Task assignment and monitoring
+- Performance metrics
+- Real-time status updates
+
+### 3. Analytics Dashboard
+- **Engagement Metrics**
+  - Platform-specific engagement tracking
+  - Likes, shares, and comments analytics
+  - Time-based trend analysis
+  
+- **Sentiment Analysis**
+  - Real-time sentiment scoring
+  - Trend visualization
+  - Content performance tracking
+  
+- **Platform Distribution**
+  - Listener distribution across platforms
+  - Regional breakdown
+  - Platform-specific metrics
+  
+- **Governance & Feedback**
+  - Voting activity tracking
+  - Feedback analysis
+  - Community engagement metrics
+
+### 4. Logs System
+- Detailed activity logging
+- Categorized events
+- Timestamp tracking
+- Filterable log entries
+- Real-time updates
+
+### 5. Music Content Management
+- Song catalog management
+- Version control
+- Distribution tracking
+- Performance analytics
+
+## Database Schema
+
+### Main Tables
+1. **activity_logs**
+   - id: uuid
+   - agent_name: string
+   - action: string
+   - details: string
+   - timestamp: timestamp
+   - category: string
+
+2. **agents**
+   - id: uuid
+   - name: string
+   - role: string
+   - status: string
+   - current_task: string
+
+3. **engagement_metrics**
+   - id: uuid
+   - platform: string
+   - metric_type: string
+   - value: number
+   - timestamp: timestamp
+
+4. **feedback**
+   - id: uuid
+   - type: string
+   - content: string
+   - rating: number
+   - timestamp: timestamp
+
+5. **platform_distribution**
+   - id: uuid
+   - platform: string
+   - listener_count: number
+   - region: string
+
+6. **sentiment_data**
+   - id: uuid
+   - content_id: string
+   - sentiment_score: number
+   - timestamp: timestamp
+
+7. **songs**
+   - id: uuid
+   - title: string
+   - artist: string
+   - status: string
+   - release_date: timestamp
+
+8. **votes**
+   - id: uuid
+   - proposal_id: string
+   - vote_type: string
+   - timestamp: timestamp
+
+## Component Architecture
+
+### UI Components
+- **DashboardSidebar**: Main navigation component
+- **DashboardHeader**: Top bar with user info and quick actions
+- **AgentStatusPanel**: Real-time agent status display
+- **ActivityFeed**: Real-time activity updates
+- **MetricsPanel**: Key performance indicators
+- **LogsPanel**: System activity logs
+
+### Page Components
+- **Dashboard**: Main overview page
+- **AgentsPage**: Agent management interface
+- **AnalyticsPage**: Data visualization and metrics
+- **LogsPage**: System logs and filtering
+- **MusicPage**: Music content management
+
+## State Management
+- React's useState and useEffect for local state
+- Real-time subscriptions with Supabase
+- Context providers for shared state
+
+## Styling
+- Tailwind CSS for utility-first styling
+- Custom theme configuration
+- Responsive design principles
+- Dark mode optimization
+
+## Best Practices
+
+### Code Organization
+- Modular component structure
+- Clear separation of concerns
+- TypeScript interfaces for type safety
+- Consistent naming conventions
+
+### Performance
+- Dynamic imports for code splitting
+- Image optimization
+- Efficient data fetching
+- Memoization where appropriate
+
+### Security
+- Environment variable management
+- Authentication flow
+- API route protection
+- Input validation
+
+## Development Workflow
+1. Feature branches from `dev`
+2. Pull requests for review
+3. Merge to `dev` for testing
+4. Production deployment from `main`
+
+## Environment Setup
+Required environment variables:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+## Getting Started
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Set up environment variables
+4. Run development server: `npm run dev`
+5. Access at `http://localhost:3000`
+
+## Deployment
+- Vercel deployment configured
+- Automatic deployments from main branch
+- Environment variable management
+- Build optimization
+
+## Contributing
+1. Fork the repository
+2. Create a feature branch
+3. Make changes
+4. Submit pull request
+5. Code review process
+
+## Future Roadmap
+- Enhanced analytics capabilities
+- Mobile application integration
+- Advanced AI agent features
+- Expanded governance tools
+- Integration with additional platforms 
