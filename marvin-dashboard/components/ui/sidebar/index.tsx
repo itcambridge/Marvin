@@ -18,6 +18,31 @@ export function useSidebar() {
   return context
 }
 
+// Custom hook to detect if the viewport is mobile
+function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState(false)
+
+  React.useEffect(() => {
+    // Check if window is defined (browser environment)
+    if (typeof window !== "undefined") {
+      const checkIsMobile = () => {
+        setIsMobile(window.innerWidth < 768) // md breakpoint in Tailwind
+      }
+      
+      // Initial check
+      checkIsMobile()
+      
+      // Add event listener for window resize
+      window.addEventListener("resize", checkIsMobile)
+      
+      // Cleanup
+      return () => window.removeEventListener("resize", checkIsMobile)
+    }
+  }, [])
+
+  return isMobile
+}
+
 interface SidebarProviderProps {
   defaultOpen?: boolean
   children: React.ReactNode
@@ -27,7 +52,14 @@ export function SidebarProvider({
   defaultOpen = false,
   children,
 }: SidebarProviderProps) {
-  const [open, setOpen] = React.useState(defaultOpen)
+  const isMobile = useIsMobile()
+  // On mobile, default to closed regardless of the defaultOpen prop
+  const [open, setOpen] = React.useState(isMobile ? false : defaultOpen)
+
+  // Update open state when screen size changes
+  React.useEffect(() => {
+    setOpen(isMobile ? false : defaultOpen)
+  }, [isMobile, defaultOpen])
 
   return (
     <SidebarContext.Provider value={{ open, setOpen }}>
@@ -39,17 +71,28 @@ export function SidebarProvider({
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export function Sidebar({ className, ...props }: SidebarProps) {
-  const { open } = useSidebar()
+  const { open, setOpen } = useSidebar()
+  const isMobile = useIsMobile()
 
   return (
-    <div
-      className={cn(
-        "fixed inset-y-0 left-0 z-20 flex w-64 flex-col transition-transform duration-300 ease-in-out md:static",
-        open ? "translate-x-0" : "-translate-x-full md:translate-x-0",
-        className
+    <>
+      {/* Mobile overlay */}
+      {isMobile && open && (
+        <div 
+          className="fixed inset-0 z-10 bg-black/50 transition-opacity duration-300 ease-in-out"
+          onClick={() => setOpen(false)}
+          aria-hidden="true"
+        />
       )}
-      {...props}
-    />
+      <div
+        className={cn(
+          "fixed inset-y-0 left-0 z-20 flex w-64 flex-col transition-transform duration-300 ease-in-out md:static",
+          open ? "translate-x-0" : "-translate-x-full md:translate-x-0",
+          className
+        )}
+        {...props}
+      />
+    </>
   )
 }
 
@@ -114,11 +157,17 @@ interface SidebarTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
 
 export function SidebarTrigger({ className, ...props }: SidebarTriggerProps) {
   const { open, setOpen } = useSidebar()
+  const isMobile = useIsMobile()
 
   return (
     <button
-      className={cn("", className)}
+      className={cn(
+        "flex items-center justify-center rounded-md p-2 transition-colors",
+        isMobile && "bg-purple-900/20 hover:bg-purple-900/40",
+        className
+      )}
       onClick={() => setOpen(!open)}
+      aria-label="Toggle Sidebar"
       {...props}
     >
       <svg

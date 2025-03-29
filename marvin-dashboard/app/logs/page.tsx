@@ -217,7 +217,7 @@ export default function LogsPage() {
   );
 
   return (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider>
       <div className="flex h-screen w-full overflow-hidden bg-background">
         <DashboardSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">
@@ -229,4 +229,4 @@ export default function LogsPage() {
       </div>
     </SidebarProvider>
   );
-} 
+}

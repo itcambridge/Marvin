@@ -220,7 +220,7 @@ export default function LiveCodePage() {
   );
 
   return (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider>
       <div className="flex h-screen w-full overflow-hidden bg-background">
         <DashboardSidebar />
         <div className="flex flex-1 flex-col overflow-hidden">

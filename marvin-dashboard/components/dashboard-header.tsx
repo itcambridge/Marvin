@@ -16,9 +16,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export default function DashboardHeader() {
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-purple-500/30 bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-purple-500/30 bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex items-center gap-4">
-        <SidebarTrigger className="h-8 w-8 text-purple-300 hover:text-purple-100" />
+        <SidebarTrigger className="h-10 w-10 text-green-400 hover:text-green-300 md:h-8 md:w-8 md:text-purple-300 md:hover:text-purple-100" />
         <h1 className="text-2xl font-bold text-green-400 hidden md:block">The Push Collective</h1>
         <div className="hidden lg:flex">
           <div className="relative">
