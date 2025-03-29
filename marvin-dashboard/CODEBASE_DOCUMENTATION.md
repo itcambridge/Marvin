@@ -19,6 +19,7 @@ marvin-dashboard/
 ├── app/                    # Next.js app directory (App Router)
 │   ├── agents/            # Agent management interface
 │   ├── analytics/         # Analytics and metrics dashboard
+│   ├── live-code/        # AI agent internal processes view
 │   ├── logs/             # System logs and activity tracking
 │   ├── music/            # Music content management
 │   ├── layout.tsx        # Root layout component
@@ -77,6 +78,13 @@ marvin-dashboard/
 - Distribution tracking
 - Performance analytics
 
+### 6. Live Code
+- Real-time view of AI agent internal processes
+- Minimalist terminal-like interface
+- Time and message display for each log entry
+- Tab-based navigation between different agents (Yona and Angus)
+- Real-time updates via Supabase subscriptions
+
 ## Database Schema
 
 ### Main Tables
@@ -134,6 +142,22 @@ marvin-dashboard/
    - vote_type: string
    - timestamp: timestamp
 
+9. **yona_logs**
+   - id: integer
+   - timestamp: timestamp with time zone
+   - level: text
+   - source: text
+   - message: text
+   - details: jsonb
+
+10. **angus_logs**
+   - id: integer
+   - timestamp: timestamp with time zone
+   - level: text
+   - source: text
+   - message: text
+   - details: jsonb
+
 ## Component Architecture
 
 ### UI Components
@@ -150,6 +174,7 @@ marvin-dashboard/
 - **AnalyticsPage**: Data visualization and metrics
 - **LogsPage**: System logs and filtering
 - **MusicPage**: Music content management
+- **LiveCodePage**: AI agent internal processes view
 
 ## State Management
 - React's useState and useEffect for local state
@@ -220,4 +245,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 - Mobile application integration
 - Advanced AI agent features
 - Expanded governance tools
-- Integration with additional platforms 
+- Integration with additional platforms
