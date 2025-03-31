@@ -186,6 +186,21 @@ marvin-dashboard/
 - Custom theme configuration
 - Responsive design principles
 - Dark mode optimization
+- Background image with subtle overlay for visual appeal
+- Glass-effect UI components with semi-transparency and blur effects
+
+### Background Implementation
+- Background image (`/images/ppnew2.png`) applied to all main pages
+- Semi-transparent overlay (`bg-background/10`) with minimal blur effect (`backdrop-blur-1px`)
+- Consistent implementation across all dashboard pages
+- Z-index management to ensure proper layering of UI elements
+
+### Sidebar Styling
+- Purple glass effect with semi-transparency (`bg-purple-800/30`)
+- Medium blur effect (`backdrop-blur-md`) for readability
+- Subtle purple glow with custom shadow
+- Semi-transparent active and hover states
+- Enhanced separators for better visibility
 
 ## Best Practices
 

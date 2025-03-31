@@ -28,7 +28,7 @@ export default function DashboardSidebar() {
   ]
 
   return (
-    <Sidebar className="border-r border-purple-500/30 bg-purple-950">
+    <Sidebar className="border-r border-purple-500/30 bg-purple-800/30 backdrop-blur-md shadow-[0_0_15px_rgba(139,92,246,0.2)]">
       <SidebarHeader className="flex items-center justify-center py-6">
         <div className="flex flex-col items-center gap-1">
           <div className="flex items-center gap-2">
@@ -38,15 +38,16 @@ export default function DashboardSidebar() {
           <span className="text-xs text-purple-300">The Push Collective</span>
         </div>
       </SidebarHeader>
-      <SidebarSeparator />
+      <SidebarSeparator className="bg-purple-500/30" />
       <SidebarContent>
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} className="w-full">
                 <SidebarMenuButton 
-                  className="text-white hover:bg-purple-800 w-full"
+                  className="text-white hover:bg-purple-600/30 w-full"
                   isActive={pathname === item.href}
+                  style={pathname === item.href ? { backgroundColor: 'rgba(139, 92, 246, 0.3)', backdropFilter: 'blur(4px)' } : undefined}
                 >
                   {item.icon}
                   <span>{item.label}</span>
@@ -56,7 +57,7 @@ export default function DashboardSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarSeparator />
+      <SidebarSeparator className="bg-purple-500/30" />
       <SidebarFooter className="p-4">
         <div className="flex justify-center space-x-4">
           <a href="#" className="text-purple-300 hover:text-green-400">
