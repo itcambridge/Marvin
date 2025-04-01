@@ -64,6 +64,48 @@ export default function CharacterDetailsClient({ id }: { id: string }) {
     });
   }
 
+  async function handleDownloadCharacter(character: CharacterFile) {
+    // Create a JSON blob from the character data
+    const blob = new Blob([JSON.stringify(character, null, 2)], { type: 'application/json' });
+    
+    // Create a download link
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${character.display_name.replace(/\s+/g, '_')}.json`;
+    
+    // Trigger the download
+    document.body.appendChild(a);
+    a.click();
+    
+    // Clean up
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleDeleteCharacter(id: string, name: string) {
+    if (!confirm(`Are you sure you want to delete the character "${name}"?`)) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/delete-character?id=${id}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to delete character');
+      }
+
+      // Redirect to the characters page
+      router.push('/characters');
+    } catch (error) {
+      console.error('Error deleting character:', error);
+      alert(error instanceof Error ? error.message : 'An unknown error occurred');
+    }
+  }
+
   const content = (
     <div className="flex-1 space-y-4 p-4 md:p-8">
       <div className="flex items-center justify-between">
@@ -140,11 +182,18 @@ export default function CharacterDetailsClient({ id }: { id: string }) {
               </div>
             </CardContent>
             <CardFooter className="flex justify-end space-x-2">
-              <Link href={`/characters/${character.id}/edit`}>
-                <Button className="bg-purple-600 hover:bg-purple-700">
-                  Edit Character
-                </Button>
-              </Link>
+              <Button 
+                onClick={() => handleDownloadCharacter(character)}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                Download JSON
+              </Button>
+              <Button 
+                onClick={() => handleDeleteCharacter(character.id, character.display_name)}
+                className="bg-red-600 hover:bg-red-700"
+              >
+                Delete
+              </Button>
             </CardFooter>
           </Card>
 

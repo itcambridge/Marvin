@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,31 +24,35 @@ interface CharacterFile {
 export default function CharactersPage() {
   const [characters, setCharacters] = useState<CharacterFile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadSuccess, setUploadSuccess] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const supabase = createClientComponentClient();
 
   useEffect(() => {
-    async function fetchCharacters() {
-      try {
-        console.log('Fetching characters from API...');
-        const response = await fetch('/api/get-characters');
-        
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || 'Failed to fetch characters');
-        }
-        
-        const data = await response.json();
-        console.log(`Fetched ${data.length} characters from API`);
-        setCharacters(data);
-      } catch (error) {
-        console.error('Error fetching characters:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
     fetchCharacters();
   }, []);
+
+  async function fetchCharacters() {
+    try {
+      console.log('Fetching characters from API...');
+      const response = await fetch('/api/get-characters');
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to fetch characters');
+      }
+      
+      const data = await response.json();
+      console.log(`Fetched ${data.length} characters from API`);
+      setCharacters(data);
+    } catch (error) {
+      console.error('Error fetching characters:', error);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -58,16 +62,131 @@ export default function CharactersPage() {
     });
   }
 
+  async function handleFileUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setUploadError(null);
+    setUploadSuccess(null);
+
+    try {
+      // Read the file as text
+      const text = await file.text();
+      let characterData;
+
+      try {
+        // Parse the JSON
+        characterData = JSON.parse(text);
+      } catch (error) {
+        throw new Error('Invalid JSON file. Please upload a valid JSON file.');
+      }
+
+      // Upload the character data
+      const response = await fetch('/api/upload-character', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(characterData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to upload character');
+      }
+
+      const data = await response.json();
+      setUploadSuccess(`Character "${data.display_name}" uploaded successfully!`);
+      
+      // Refresh the character list
+      fetchCharacters();
+    } catch (error) {
+      console.error('Error uploading character:', error);
+      setUploadError(error instanceof Error ? error.message : 'An unknown error occurred');
+    } finally {
+      setUploading(false);
+      // Reset the file input
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  }
+
+  async function handleDeleteCharacter(id: string, name: string) {
+    if (!confirm(`Are you sure you want to delete the character "${name}"?`)) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/delete-character?id=${id}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to delete character');
+      }
+
+      // Refresh the character list
+      fetchCharacters();
+    } catch (error) {
+      console.error('Error deleting character:', error);
+      alert(error instanceof Error ? error.message : 'An unknown error occurred');
+    }
+  }
+
+  async function handleDownloadCharacter(character: CharacterFile) {
+    // Create a JSON blob from the character data
+    const blob = new Blob([JSON.stringify(character, null, 2)], { type: 'application/json' });
+    
+    // Create a download link
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${character.display_name.replace(/\s+/g, '_')}.json`;
+    
+    // Trigger the download
+    document.body.appendChild(a);
+    a.click();
+    
+    // Clean up
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   const content = (
     <div className="flex-1 space-y-4 p-4 md:p-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-green-400">Character Files</h1>
-        <Link href="/characters/new">
-          <Button className="bg-green-600 hover:bg-green-700">
-            Create New Character
-          </Button>
-        </Link>
+        <div className="flex space-x-2">
+          <div className="relative">
+            <input
+              type="file"
+              accept=".json"
+              onChange={handleFileUpload}
+              ref={fileInputRef}
+              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              disabled={uploading}
+            />
+            <Button className="bg-green-600 hover:bg-green-700" disabled={uploading}>
+              {uploading ? 'Uploading...' : 'Upload Character'}
+            </Button>
+          </div>
+        </div>
       </div>
+
+      {uploadError && (
+        <div className="bg-red-900/20 border border-red-500/30 text-red-300 p-3 rounded-md">
+          {uploadError}
+        </div>
+      )}
+
+      {uploadSuccess && (
+        <div className="bg-green-900/20 border border-green-500/30 text-green-300 p-3 rounded-md">
+          {uploadSuccess}
+        </div>
+      )}
 
       {loading ? (
         <p className="text-purple-300">Loading characters...</p>
@@ -76,11 +195,18 @@ export default function CharactersPage() {
           <CardContent className="pt-6">
             <div className="flex flex-col items-center justify-center space-y-4 py-8">
               <p className="text-purple-300">No character files found</p>
-              <Link href="/characters/new">
-                <Button className="bg-green-600 hover:bg-green-700">
-                  Create Your First Character
+              <div className="relative">
+                <input
+                  type="file"
+                  accept=".json"
+                  onChange={handleFileUpload}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  disabled={uploading}
+                />
+                <Button className="bg-green-600 hover:bg-green-700" disabled={uploading}>
+                  {uploading ? 'Uploading...' : 'Upload Your First Character'}
                 </Button>
-              </Link>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -118,17 +244,24 @@ export default function CharactersPage() {
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="flex justify-between">
+              <CardFooter className="flex flex-wrap gap-2">
                 <Link href={`/characters/${character.id}`}>
                   <Button variant="outline" className="border-purple-500/30 text-purple-300">
                     View Details
                   </Button>
                 </Link>
-                <Link href={`/characters/${character.id}/edit`}>
-                  <Button className="bg-purple-600 hover:bg-purple-700">
-                    Edit
-                  </Button>
-                </Link>
+                <Button 
+                  onClick={() => handleDownloadCharacter(character)}
+                  className="bg-blue-600 hover:bg-blue-700"
+                >
+                  Download
+                </Button>
+                <Button 
+                  onClick={() => handleDeleteCharacter(character.id, character.display_name)}
+                  className="bg-red-600 hover:bg-red-700"
+                >
+                  Delete
+                </Button>
               </CardFooter>
             </Card>
           ))}
