@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Music, Users, BarChart3, Vote, Layers, Youtube, Twitter, Instagram, Disc3, History, Code } from "lucide-react"
+import { Music, Users, BarChart3, Vote, Layers, Youtube, Twitter, Instagram, Disc3, History, Code, UserCircle } from "lucide-react"
 import {
   Sidebar,
   SidebarContent,
@@ -22,6 +22,7 @@ export default function DashboardSidebar() {
     { href: '/logs', icon: <History />, label: 'Logs' },
     { href: '/music', icon: <Music />, label: 'Music Content' },
     { href: '/agents', icon: <Users />, label: 'Agents' },
+    { href: '/characters', icon: <UserCircle />, label: 'Characters' },
     { href: '/analytics', icon: <BarChart3 />, label: 'Analytics' },
     { href: '/governance', icon: <Vote />, label: 'Governance' },
     { href: '/live-code', icon: <Code />, label: 'Live Code' },

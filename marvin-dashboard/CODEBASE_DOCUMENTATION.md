@@ -4,13 +4,17 @@
 The Marvin Dashboard is a comprehensive web application built for The Push Collective, designed to manage and monitor AI agents, music content, analytics, and governance. The dashboard provides real-time insights, task management, and detailed analytics across multiple platforms.
 
 ## Tech Stack
-- **Framework**: Next.js 14 with App Router
+- **Framework**: Next.js 15.2.4 with App Router
 - **Language**: TypeScript
-- **Styling**: Tailwind CSS
+- **UI Library**: React 19.0.0
+- **Styling**: Tailwind CSS 4
 - **Database**: Supabase
 - **Authentication**: Supabase Auth
 - **Charts**: Recharts
-- **UI Components**: Shadcn/ui
+- **UI Components**: Shadcn/ui (Radix UI)
+- **Date Handling**: date-fns
+- **Icons**: lucide-react
+- **Drag and Drop**: @dnd-kit
 
 ## Project Structure
 
@@ -19,15 +23,17 @@ marvin-dashboard/
 ├── app/                    # Next.js app directory (App Router)
 │   ├── agents/            # Agent management interface
 │   ├── analytics/         # Analytics and metrics dashboard
-│   ├── live-code/        # AI agent internal processes view
-│   ├── logs/             # System logs and activity tracking
-│   ├── music/            # Music content management
-│   ├── layout.tsx        # Root layout component
-│   └── globals.css       # Global styles
+│   ├── governance/        # Governance and voting interface
+│   ├── live-code/         # AI agent internal processes view
+│   ├── logs/              # System logs and activity tracking
+│   ├── music/             # Music content management
+│   ├── layout.tsx         # Root layout component
+│   └── globals.css        # Global styles
 ├── components/            # Reusable UI components
+│   ├── ui/                # Base UI components
+│   │   ├── sidebar/       # Sidebar components
 ├── lib/                   # Utility functions and shared logic
-├── public/               # Static assets
-└── scripts/              # Build and setup scripts
+├── public/                # Static assets
 ```
 
 ## Core Features
@@ -60,25 +66,35 @@ marvin-dashboard/
   - Regional breakdown
   - Platform-specific metrics
   
-- **Governance & Feedback**
-  - Voting activity tracking
-  - Feedback analysis
-  - Community engagement metrics
+- **Feedback Analysis**
+  - User feedback tracking
+  - Rating analytics
+  - Sentiment evaluation
 
-### 4. Logs System
+### 4. Governance System
+- **Proposal Management**
+  - Creation and tracking of proposals
+  - Voting mechanism
+  - Status monitoring
+- **Community Engagement**
+  - Voting activity tracking
+  - Participation metrics
+  - Decision transparency
+
+### 5. Logs System
 - Detailed activity logging
 - Categorized events
 - Timestamp tracking
 - Filterable log entries
 - Real-time updates
 
-### 5. Music Content Management
+### 6. Music Content Management
 - Song catalog management
 - Version control
 - Distribution tracking
 - Performance analytics
 
-### 6. Live Code
+### 7. Live Code
 - Real-time view of AI agent internal processes
 - Minimalist terminal-like interface
 - Time and message display for each log entry
@@ -91,17 +107,23 @@ marvin-dashboard/
 1. **activity_logs**
    - id: uuid
    - agent_name: string
+   - agent_avatar: string
    - action: string
    - details: string
    - timestamp: timestamp
    - category: string
 
-2. **agents**
-   - id: uuid
-   - name: string
-   - role: string
+2. **tasks** (for agent management)
+   - id: string
+   - title: string
+   - description: string
+   - assigned_to: string
+   - assigned_to_uid: string
+   - priority: string
    - status: string
-   - current_task: string
+   - created_at: string
+   - updated_at: string
+   - metadata: jsonb (contains progress information)
 
 3. **engagement_metrics**
    - id: uuid
@@ -142,7 +164,17 @@ marvin-dashboard/
    - vote_type: string
    - timestamp: timestamp
 
-9. **yona_logs**
+9. **proposals**
+   - id: string
+   - title: string
+   - description: string
+   - status: string
+   - created_at: timestamp
+   - votes_for: number
+   - votes_against: number
+   - created_by: string
+
+10. **yona_logs**
    - id: integer
    - timestamp: timestamp with time zone
    - level: text
@@ -150,7 +182,7 @@ marvin-dashboard/
    - message: text
    - details: jsonb
 
-10. **angus_logs**
+11. **angus_logs**
    - id: integer
    - timestamp: timestamp with time zone
    - level: text
@@ -169,9 +201,10 @@ marvin-dashboard/
 - **LogsPanel**: System activity logs
 
 ### Page Components
-- **Dashboard**: Main overview page
+- **Dashboard**: Main overview page with tabs for Overview and Governance
 - **AgentsPage**: Agent management interface
 - **AnalyticsPage**: Data visualization and metrics
+- **GovernancePage**: Proposal and voting management
 - **LogsPage**: System logs and filtering
 - **MusicPage**: Music content management
 - **LiveCodePage**: AI agent internal processes view
