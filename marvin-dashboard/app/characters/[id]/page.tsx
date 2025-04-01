@@ -1,13 +1,3 @@
-// Server Component
-export default function CharacterDetailsPage({ params }: { params: { id: string } }) {
-  // Extract the ID from params
-  const id = params.id;
-  
-  // Pass it to the client component
-  return <CharacterDetailsClient id={id} />;
-}
-
-// Client Component
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -31,8 +21,10 @@ interface CharacterFile {
   updated_at: string;
 }
 
-function CharacterDetailsClient({ id }: { id: string }) {
+export default function CharacterDetailsPage({ params }: { params: { id: string } }) {
   const router = useRouter();
+  // Extract ID safely to avoid Next.js 15 params Promise issues
+  const id = params?.id || '';
   const [character, setCharacter] = useState<CharacterFile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
