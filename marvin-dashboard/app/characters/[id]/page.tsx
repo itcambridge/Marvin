@@ -1,3 +1,13 @@
+// Server Component
+export default function CharacterDetailsPage({ params }: { params: { id: string } }) {
+  // Extract the ID from params
+  const id = params.id;
+  
+  // Pass it to the client component
+  return <CharacterDetailsClient id={id} />;
+}
+
+// Client Component
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -21,7 +31,7 @@ interface CharacterFile {
   updated_at: string;
 }
 
-export default function CharacterDetailsPage({ params }: { params: { id: string } }) {
+function CharacterDetailsClient({ id }: { id: string }) {
   const router = useRouter();
   const [character, setCharacter] = useState<CharacterFile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,10 +40,8 @@ export default function CharacterDetailsPage({ params }: { params: { id: string 
   useEffect(() => {
     async function fetchCharacterDetails() {
       try {
-        // Note: Direct access to params.id is deprecated but still works in this version
-        // In future versions of Next.js, this will need to be updated
-        console.log('Fetching character details for ID:', params.id);
-        const response = await fetch(`/api/get-character?id=${params.id}`);
+        console.log('Fetching character details for ID:', id);
+        const response = await fetch(`/api/get-character?id=${id}`);
         
         if (!response.ok) {
           const errorData = await response.json();
@@ -51,10 +59,10 @@ export default function CharacterDetailsPage({ params }: { params: { id: string 
       }
     }
 
-    if (params.id) {
+    if (id) {
       fetchCharacterDetails();
     }
-  }, [params.id]);
+  }, [id]);
 
   function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString('en-US', {

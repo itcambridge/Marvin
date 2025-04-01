@@ -1,3 +1,13 @@
+// Server Component
+export default function EditCharacterPage({ params }: { params: { id: string } }) {
+  // Extract the ID from params
+  const id = params.id;
+  
+  // Pass it to the client component
+  return <EditCharacterClient id={id} />;
+}
+
+// Client Component
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -23,7 +33,7 @@ interface CharacterData {
   updated_at: string;
 }
 
-export default function EditCharacterPage({ params }: { params: { id: string } }) {
+function EditCharacterClient({ id }: { id: string }) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -58,8 +68,8 @@ export default function EditCharacterPage({ params }: { params: { id: string } }
   useEffect(() => {
     async function fetchCharacterDetails() {
       try {
-        console.log('Fetching character details for ID:', params.id);
-        const response = await fetch(`/api/get-character?id=${params.id}`);
+        console.log('Fetching character details for ID:', id);
+        const response = await fetch(`/api/get-character?id=${id}`);
         
         if (!response.ok) {
           const errorData = await response.json();
@@ -107,10 +117,10 @@ export default function EditCharacterPage({ params }: { params: { id: string } }
       }
     }
 
-    if (params.id) {
+    if (id) {
       fetchCharacterDetails();
     }
-  }, [params.id]);
+  }, [id]);
   
   // Navigation between steps
   const nextStep = () => setStep(step + 1);
@@ -592,7 +602,7 @@ export default function EditCharacterPage({ params }: { params: { id: string } }
     <div className="flex-1 space-y-4 p-4 md:p-8">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-green-400">Edit Character</h1>
-        <Link href={`/characters/${params.id}`}>
+        <Link href={`/characters/${id}`}>
           <Button variant="outline" className="border-purple-500/30 text-purple-300">
             Cancel
           </Button>
