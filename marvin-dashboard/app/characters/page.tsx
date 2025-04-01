@@ -29,25 +29,26 @@ export default function CharactersPage() {
   useEffect(() => {
     async function fetchCharacters() {
       try {
-        const { data, error } = await supabase
-          .from('character_files')
-          .select('*')
-          .order('updated_at', { ascending: false });
-
-        if (error) {
-          throw error;
+        console.log('Fetching characters from API...');
+        const response = await fetch('/api/get-characters');
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || 'Failed to fetch characters');
         }
-
-        setCharacters(data || []);
-        setLoading(false);
+        
+        const data = await response.json();
+        console.log(`Fetched ${data.length} characters from API`);
+        setCharacters(data);
       } catch (error) {
         console.error('Error fetching characters:', error);
+      } finally {
         setLoading(false);
       }
     }
 
     fetchCharacters();
-  }, [supabase]);
+  }, []);
 
   function formatDate(dateString: string) {
     return new Date(dateString).toLocaleDateString('en-US', {

@@ -15,6 +15,7 @@ The Marvin Dashboard is a comprehensive web application built for The Push Colle
 - **Date Handling**: date-fns
 - **Icons**: lucide-react
 - **Drag and Drop**: @dnd-kit
+- **AI Integration**: OpenAI API
 
 ## Project Structure
 
@@ -23,6 +24,10 @@ marvin-dashboard/
 ├── app/                    # Next.js app directory (App Router)
 │   ├── agents/            # Agent management interface
 │   ├── analytics/         # Analytics and metrics dashboard
+│   ├── api/               # API routes
+│   │   ├── generate-character/ # Character generation API
+│   ├── characters/        # Character management and creation
+│   │   ├── new/           # Character creation wizard
 │   ├── governance/        # Governance and voting interface
 │   ├── live-code/         # AI agent internal processes view
 │   ├── logs/              # System logs and activity tracking
@@ -30,6 +35,7 @@ marvin-dashboard/
 │   ├── layout.tsx         # Root layout component
 │   └── globals.css        # Global styles
 ├── components/            # Reusable UI components
+│   ├── character/         # Character-related components
 │   ├── ui/                # Base UI components
 │   │   ├── sidebar/       # Sidebar components
 ├── lib/                   # Utility functions and shared logic
@@ -100,6 +106,18 @@ marvin-dashboard/
 - Time and message display for each log entry
 - Tab-based navigation between different agents (Yona and Angus)
 - Real-time updates via Supabase subscriptions
+
+### 8. Character Management
+- AI character profile creation and management
+- OpenAI-powered character generation
+- Multi-step character creation wizard:
+  - Basic information
+  - Background and personality
+  - Communication style
+  - Review and refinement
+- Character version control
+- Active/inactive status tracking
+- Assignment of characters to agents
 
 ## Database Schema
 
@@ -190,6 +208,16 @@ marvin-dashboard/
    - message: text
    - details: jsonb
 
+12. **character_files**
+   - id: uuid (primary key, default: uuid_generate_v4())
+   - agent_name: text (not nullable)
+   - display_name: text (not nullable)
+   - content: jsonb (not nullable, stores character profile data)
+   - version: integer (not nullable, default: 1)
+   - is_active: boolean (not nullable, default: true)
+   - created_at: timestamp with time zone (default: now())
+   - updated_at: timestamp with time zone (default: now())
+
 ## Component Architecture
 
 ### UI Components
@@ -199,11 +227,15 @@ marvin-dashboard/
 - **ActivityFeed**: Real-time activity updates
 - **MetricsPanel**: Key performance indicators
 - **LogsPanel**: System activity logs
+- **CharacterCreationWizard**: Multi-step character creation interface
+- **AgentCharacterAssignment**: Component for assigning characters to agents
 
 ### Page Components
 - **Dashboard**: Main overview page with tabs for Overview and Governance
 - **AgentsPage**: Agent management interface
 - **AnalyticsPage**: Data visualization and metrics
+- **CharactersPage**: Character management interface
+- **NewCharacterPage**: Character creation wizard
 - **GovernancePage**: Proposal and voting management
 - **LogsPage**: System logs and filtering
 - **MusicPage**: Music content management
@@ -251,6 +283,7 @@ Required environment variables:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+OPENAI_API_KEY=your_openai_api_key
 ```
 
 ## Getting Started
@@ -279,3 +312,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 - Advanced AI agent features
 - Expanded governance tools
 - Integration with additional platforms
+- Character voice synthesis integration

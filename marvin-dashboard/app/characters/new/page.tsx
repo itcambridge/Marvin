@@ -256,30 +256,54 @@ export default function NewCharacterPage() {
     }
   }
   
-  // Save the character to the database
+  // Save the character to the database using server API route
   async function saveCharacter() {
     setIsGenerating(true);
     
     try {
-      // Insert the character into the database
-      const { data, error } = await supabase
-        .from('character_files')
-        .insert({
-          agent_name: characterData.name.toLowerCase(),
-          display_name: characterData.name,
-          content: characterData,
-          version: 1,
-          is_active: true
-        })
-        .select();
+      console.log('Starting character save process via API route...');
       
-      if (error) throw error;
+      // Check if character data is valid
+      if (!characterData.name) {
+        console.error('Character name is required');
+        throw new Error('Character name is required');
+      }
+      
+      // Log the data being sent to the API
+      console.log('Sending character data to API:', {
+        name: characterData.name,
+        dataSize: JSON.stringify(characterData).length
+      });
+      
+      // Call the server-side API route to save the character
+      const response = await fetch('/api/save-character', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(characterData),
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to save character');
+      }
+      
+      const data = await response.json();
+      console.log('Character saved successfully:', data);
       
       // Redirect to the character list page
       router.push('/characters');
     } catch (error) {
+      // Enhanced error logging
       console.error('Error saving character:', error);
-      alert('Failed to save character. Please try again.');
+      
+      if (error instanceof Error) {
+        console.error('Error message:', error.message);
+        alert(`Failed to save character: ${error.message}`);
+      } else {
+        alert('Failed to save character. Please try again.');
+      }
     } finally {
       setIsGenerating(false);
     }
