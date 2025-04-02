@@ -296,6 +296,83 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 - Environment variable management
 - Build optimization
 
+## Linode Deployment
+The application is deployed on a Linode server using Docker. Here's the process for updating the deployment:
+
+### Prerequisites
+- SSH access to the Linode server
+- Git repository access
+- Docker installed on the server
+
+### Deployment Steps
+1. **SSH into the Linode server**
+   ```bash
+   ssh root@marvn.club
+   ```
+
+2. **Navigate to the project directory**
+   ```bash
+   cd /opt/marvin/marvin-dashboard
+   ```
+
+3. **Stash any local changes (if needed)**
+   ```bash
+   git stash
+   ```
+
+4. **Pull the latest changes from GitHub**
+   ```bash
+   git pull origin backdrop-recovered
+   ```
+
+5. **Ensure the .env file is properly configured**
+   The .env file should contain all necessary environment variables:
+   ```
+   # OpenAI API Key
+   OPENAI_API_KEY=your_openai_api_key
+
+   # YouTube Channel ID
+   YOUTUBE_CHANNEL_ID=your_youtube_channel_id
+
+   # Supabase Credentials
+   SUPABASE_URL=your_supabase_url
+   SUPABASE_KEY=your_supabase_key
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+   ```
+
+6. **Modify the Dockerfile to include the .env file**
+   Ensure the Dockerfile includes a line to copy the .env file:
+   ```
+   COPY .env .env
+   ```
+
+7. **Build the Docker image**
+   ```bash
+   docker build -t marvin-dashboard .
+   ```
+
+8. **Run the Docker container**
+   ```bash
+   docker run -d --name marvin-dashboard-container -p 3000:3000 marvin-dashboard
+   ```
+
+9. **Verify the deployment**
+   - Check if the container is running: `docker ps`
+   - View container logs: `docker logs marvin-dashboard-container`
+   - Access the application at: `http://marvn.club:3000`
+
+### Troubleshooting
+- If the build fails with environment variable errors, check that the .env file exists and contains all required variables
+- If the container fails to start, check the logs for errors: `docker logs marvin-dashboard-container`
+- If you need to make changes to the .env file, rebuild the Docker image after making changes
+
+### Container Management
+- **Stop the container**: `docker stop marvin-dashboard-container`
+- **Remove the container**: `docker rm marvin-dashboard-container`
+- **Restart the container**: `docker restart marvin-dashboard-container`
+
 ## Contributing
 1. Fork the repository
 2. Create a feature branch
