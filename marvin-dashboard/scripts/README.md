@@ -29,11 +29,11 @@ The system will automatically transform this to the required format:
 
 ## Recent Fixes
 
-We've also fixed several issues with the upload-character endpoint:
+We've fixed several issues with the character API endpoints:
 
-1. **Fixed table name**: The endpoint now uses the correct table name ('character_files' instead of 'characters')
-2. **Added environment variable checks**: The endpoint now properly checks if the Supabase environment variables are set
-3. **Improved error handling**: Better error messages and more detailed logging
+1. **Fixed table name**: The upload-character and delete-character endpoints now use the correct table name ('character_files' instead of 'characters')
+2. **Added environment variable checks**: Both endpoints now properly check if the Supabase environment variables are set
+3. **Improved error handling**: Better error messages and more detailed logging in all endpoints
 
 ## Testing the Changes
 
