@@ -26,8 +26,8 @@ marvin-dashboard/
 │   ├── analytics/         # Analytics and metrics dashboard
 │   ├── api/               # API routes
 │   │   ├── generate-character/ # Character generation API
-│   ├── characters/        # Character management and creation
-│   │   ├── new/           # Character creation wizard
+│   ├── characters/        # Character management and upload
+│   │   ├── new/           # Character upload information
 │   ├── governance/        # Governance and voting interface
 │   ├── live-code/         # AI agent internal processes view
 │   ├── logs/              # System logs and activity tracking
@@ -108,16 +108,13 @@ marvin-dashboard/
 - Real-time updates via Supabase subscriptions
 
 ### 8. Character Management
-- AI character profile creation and management
-- OpenAI-powered character generation
-- Multi-step character creation wizard:
-  - Basic information
-  - Background and personality
-  - Communication style
-  - Review and refinement
+- AI character profile management
+- Character JSON file upload and download
+- Integration with [Eliza-Character-Gen](https://github.com/HowieDuhzit/Eliza-Character-Gen) for character creation
 - Character version control
 - Active/inactive status tracking
 - Assignment of characters to agents
+- Viewing detailed character profiles
 
 ## Database Schema
 
@@ -227,7 +224,7 @@ marvin-dashboard/
 - **ActivityFeed**: Real-time activity updates
 - **MetricsPanel**: Key performance indicators
 - **LogsPanel**: System activity logs
-- **CharacterCreationWizard**: Multi-step character creation interface
+- **CharacterUploadInterface**: Interface for uploading character JSON files
 - **AgentCharacterAssignment**: Component for assigning characters to agents
 
 ### Page Components
@@ -235,7 +232,7 @@ marvin-dashboard/
 - **AgentsPage**: Agent management interface
 - **AnalyticsPage**: Data visualization and metrics
 - **CharactersPage**: Character management interface
-- **NewCharacterPage**: Character creation wizard
+- **NewCharacterPage**: Character upload information page
 - **GovernancePage**: Proposal and voting management
 - **LogsPage**: System logs and filtering
 - **MusicPage**: Music content management
@@ -283,7 +280,7 @@ Required environment variables:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-OPENAI_API_KEY=your_openai_api_key
+# OPENAI_API_KEY no longer required as character generation is handled externally
 ```
 
 ## Getting Started
