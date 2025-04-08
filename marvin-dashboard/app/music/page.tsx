@@ -179,36 +179,41 @@ export default function MusicPage() {
                       key={song.id} 
                       className="group border-purple-500/30 bg-purple-950/50 overflow-hidden hover:border-purple-400/50"
                     >
+                      {/* Title at the top for both mobile and desktop */}
+                      <div className="p-3 pb-0">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <h2 className="text-base sm:text-xl font-semibold text-white truncate max-w-[180px] sm:max-w-[300px]">{song.title}</h2>
+                          </div>
+                          {song.is_cover && (
+                            <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300 text-xs ml-1 flex-shrink-0">
+                              Cover
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                      
                       {/* Mobile layout */}
-                      <div className="flex flex-row sm:hidden">
+                      <div className="flex flex-row sm:hidden px-3">
                         {/* Image - smaller and square on mobile */}
-                        <div className="relative w-24 h-24 flex-shrink-0">
+                        <div className="relative w-20 h-20 flex-shrink-0">
                           {song.image_url ? (
                             <Image
                               src={song.image_url}
                               alt={song.title}
                               fill
-                              className="object-cover transition-all group-hover:scale-105"
+                              className="object-cover transition-all group-hover:scale-105 rounded"
                             />
                           ) : (
-                            <div className="w-full h-full bg-purple-900/50 flex items-center justify-center">
+                            <div className="w-full h-full bg-purple-900/50 flex items-center justify-center rounded">
                               <span className="text-purple-300 text-xs">No image</span>
                             </div>
                           )}
                         </div>
                         
-                        {/* Content next to image */}
-                        <div className="flex flex-col justify-between p-2 pl-3 flex-grow">
-                          <div className="flex justify-between items-start">
-                            <h2 className="text-base font-semibold text-white truncate max-w-[180px]">{song.title}</h2>
-                            {song.is_cover && (
-                              <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300 text-xs ml-1 flex-shrink-0">
-                                Cover
-                              </Badge>
-                            )}
-                          </div>
-                          
-                          <div className="flex flex-row gap-2 mt-2">
+                        {/* Buttons next to image */}
+                        <div className="flex flex-col justify-center p-2 pl-3 flex-grow">
+                          <div className="flex flex-row gap-2">
                             <button
                               onClick={() => handlePlay(song.id)}
                               className="bg-purple-800/50 hover:bg-purple-700/50 text-white px-2 py-1 text-sm rounded-lg transition-colors flex-1"
@@ -225,8 +230,10 @@ export default function MusicPage() {
                         </div>
                       </div>
                       
-                      {/* Desktop layout */}
+                      {/* Desktop layout - image only */}
                       <div className="hidden sm:block">
+                        
+                        {/* Image */}
                         <div className="relative aspect-video w-full">
                           {song.image_url ? (
                             <Image
@@ -244,18 +251,8 @@ export default function MusicPage() {
                       </div>
                       
                       <CardContent className="p-3 sm:p-4">
-                        {/* Desktop title and buttons - hidden on mobile */}
+                        {/* Desktop buttons - hidden on mobile */}
                         <div className="hidden sm:block">
-                          <div className="flex justify-between items-start mb-3">
-                            <div>
-                              <h2 className="text-xl font-semibold text-white mb-1 truncate max-w-[300px]">{song.title}</h2>
-                            </div>
-                            {song.is_cover && (
-                              <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300">
-                                Cover
-                              </Badge>
-                            )}
-                          </div>
                           
                           <div className="flex gap-2 mb-3">
                             <button
@@ -326,37 +323,50 @@ export default function MusicPage() {
                       {rankings.map((song, index) => (
                         <div 
                           key={song.id}
-                          className="flex items-center justify-between p-3 bg-purple-950/50 rounded-lg"
+                          onClick={() => handlePlay(song.id)}
+                          className={`p-3 rounded-lg cursor-pointer hover:bg-purple-900/50 transition-colors ${currentlyPlaying === song.id ? 'bg-purple-900/70 border border-green-500/30' : 'bg-purple-950/50'}`}
                         >
-                          <div className="flex items-center">
-                            <span className="text-base font-bold text-purple-300 mr-3">#{index + 1}</span>
-                            {song.image_url && (
-                              <div className="relative w-10 h-10 mr-3 rounded overflow-hidden">
-                                <Image
-                                  src={song.image_url}
-                                  alt={song.title}
-                                  fill
-                                  className="object-cover"
-                                />
-                              </div>
+                          {/* Title at the top */}
+                          <div className="mb-2 flex items-center">
+                            <h4 className="text-white text-sm font-medium truncate">{song.title}</h4>
+                            {currentlyPlaying === song.id && (
+                              <span className="ml-2 text-green-500 text-xs animate-pulse">▶ Playing</span>
                             )}
-                            <span className="text-white text-sm truncate max-w-[120px]">{song.title}</span>
                           </div>
                           
-                          <div className="flex items-center">
-                            <span className="text-base font-semibold text-green-500">
-                              {song.average_score}/10
-                            </span>
-                            <span className="text-xs text-purple-300 ml-1">
-                              ({song.vote_count === 1 ? '1' : song.vote_count})
-                            </span>
-                            <audio
-                              id={`audio-${song.id}`}
-                              src={song.audio_url}
-                              onEnded={() => setCurrentlyPlaying(null)}
-                              className="hidden"
-                            />
+                          <div className="flex justify-between items-center">
+                            {/* Rank and image */}
+                            <div className="flex items-center">
+                              <span className="text-base font-bold text-purple-300 mr-2">#{index + 1}</span>
+                              {song.image_url && (
+                                <div className="relative w-8 h-8 rounded overflow-hidden">
+                                  <Image
+                                    src={song.image_url}
+                                    alt={song.title}
+                                    fill
+                                    className="object-cover"
+                                  />
+                                </div>
+                              )}
+                            </div>
+                            
+                            {/* Score */}
+                            <div className="flex items-center">
+                              <span className={`text-base font-semibold text-green-500 ${currentlyPlaying === song.id ? 'animate-pulse' : ''}`}>
+                                {song.average_score}/10
+                              </span>
+                              <span className="text-xs text-purple-300 ml-1">
+                                ({song.vote_count === 1 ? '1' : song.vote_count})
+                              </span>
+                            </div>
                           </div>
+                          
+                          <audio
+                            id={`audio-${song.id}`}
+                            src={song.audio_url}
+                            onEnded={() => setCurrentlyPlaying(null)}
+                            className="hidden"
+                          />
                         </div>
                       ))}
                     </div>
