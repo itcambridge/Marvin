@@ -1,0 +1,74 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { Slider } from "@/components/ui/slider"
+import { Button } from "@/components/ui/button"
+import { getUserVotes, saveUserVote } from "@/lib/anonymousVoting"
+
+interface SongVoteProps {
+  songId: string
+  onVote: (score: number) => Promise<void>
+}
+
+export function SongVote({ songId, onVote }: SongVoteProps) {
+  const [score, setScore] = useState<number>(5)
+  const [userVote, setUserVote] = useState<number | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  
+  // Load user's previous vote if any
+  useEffect(() => {
+    const votes = getUserVotes();
+    if (votes[songId] !== undefined) {
+      setUserVote(votes[songId]);
+      setScore(votes[songId]);
+    }
+  }, [songId]);
+  
+  const handleVote = async () => {
+    setIsSubmitting(true);
+    try {
+      await onVote(score);
+      saveUserVote(songId, score);
+      setUserVote(score);
+    } catch (error) {
+      console.error("Failed to submit vote:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <span className="text-sm text-purple-300">Rate this song</span>
+        {userVote !== null && (
+          <span className="text-sm text-purple-300">Your vote today: {userVote}</span>
+        )}
+      </div>
+      
+      <div className="flex items-center gap-4">
+        <Slider
+          value={[score]}
+          min={0}
+          max={10}
+          step={1}
+          onValueChange={(value) => setScore(value[0])}
+          className="flex-1"
+        />
+        <span className="text-lg font-medium text-white min-w-[2rem] text-center">{score}</span>
+      </div>
+      
+      <Button 
+        onClick={handleVote}
+        disabled={isSubmitting || userVote === score}
+        className="w-full bg-purple-700 hover:bg-purple-600"
+      >
+        {userVote === null ? "Submit Vote" : "Update Vote"}
+      </Button>
+      
+      <p className="text-xs text-purple-400 text-center">
+        Private & resets daily. All votes are anonymous.
+      </p>
+    </div>
+  );
+}
