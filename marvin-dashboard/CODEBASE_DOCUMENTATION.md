@@ -99,6 +99,8 @@ marvin-dashboard/
 - Version control
 - Distribution tracking
 - Performance analytics
+- Anonymous voting system for song ratings
+- Song rankings based on user votes
 
 ### 7. Live Code
 - Real-time view of AI agent internal processes
@@ -118,7 +120,69 @@ marvin-dashboard/
 
 ## Database Schema
 
+## Anonymous Voting System
+
+The Marvin Dashboard includes a privacy-focused anonymous voting system for song ratings that preserves user privacy while providing valuable feedback on music content.
+
+### Key Features
+
+- **Anonymous Voting**: Users can rate songs from 0 to 10 without creating an account
+- **Daily Reset**: Votes are stored locally and reset daily to maintain privacy
+- **Transparent Rankings**: Songs are ranked by average score with vote counts displayed
+- **Privacy-First Design**: No tracking of IP addresses, cookies, or persistent identifiers
+
+### Implementation Details
+
+#### Frontend Components
+
+1. **SongVote Component** (`components/song-vote.tsx`)
+   - Slider for rating songs from 0 to 10
+   - Submit/Update button for vote submission
+   - Display of user's current vote
+   - Privacy message indicating votes are anonymous and reset daily
+
+2. **Anonymous Voting Utilities** (`lib/anonymousVoting.ts`)
+   - `getOrCreateAnonymousId()`: Generates a temporary anonymous ID that resets daily
+   - `getUserVotes()`: Retrieves user's votes from localStorage
+   - `saveUserVote()`: Saves a user's vote to localStorage
+
+3. **Music Page** (`app/music/page.tsx`)
+   - Vote tab for rating individual songs
+   - Charts tab for viewing song rankings
+   - Display of average scores and vote counts
+
+#### Backend Implementation
+
+1. **Song Vote API** (`app/api/song-vote/route.ts`)
+   - Receives vote submissions with songId, score, and timestamp
+   - Stores votes anonymously (no user identifiers)
+   - Updates song's average score and vote count
+   - Returns updated statistics
+
+2. **Song Rankings API** (`app/api/song-rankings/route.ts`)
+   - Retrieves songs ordered by average score
+   - Returns song data including title, average score, vote count, and media URLs
+
+### User Flow
+
+1. User visits the Music page
+2. System generates a temporary anonymous ID or uses existing ID for the day
+3. User rates a song using the slider and submits vote
+4. Vote is stored locally and sent to the server anonymously
+5. Song's average score and ranking are updated
+6. User can view all song rankings in the Charts tab
+7. User's votes reset the next day, allowing for fresh feedback
+
+### Privacy Measures
+
+- No user accounts required for voting
+- No IP address tracking
+- No persistent cookies or identifiers
+- Daily reset of anonymous IDs
+- Transparent messaging about privacy practices
+
 ### Main Tables
+
 1. **activity_logs**
    - id: uuid
    - agent_name: string
@@ -169,17 +233,30 @@ marvin-dashboard/
 7. **songs**
    - id: uuid
    - title: string
-   - artist: string
-   - status: string
-   - release_date: timestamp
+   - lyrics: string
+   - audio_url: string
+   - style: string
+   - created_at: timestamp
+   - is_cover: boolean
+   - duration: number
+   - params_used: string
+   - image_url: string (nullable)
+   - average_score: number (nullable)
+   - vote_count: number (nullable)
 
-8. **votes**
+8. **song_votes**
+   - id: uuid
+   - song_id: string (references songs.id)
+   - score: number (0-10)
+   - timestamp: timestamp
+
+9. **votes**
    - id: uuid
    - proposal_id: string
    - vote_type: string
    - timestamp: timestamp
 
-9. **proposals**
+10. **proposals**
    - id: string
    - title: string
    - description: string
@@ -189,7 +266,7 @@ marvin-dashboard/
    - votes_against: number
    - created_by: string
 
-10. **yona_logs**
+11. **yona_logs**
    - id: integer
    - timestamp: timestamp with time zone
    - level: text
@@ -197,7 +274,7 @@ marvin-dashboard/
    - message: text
    - details: jsonb
 
-11. **angus_logs**
+12. **angus_logs**
    - id: integer
    - timestamp: timestamp with time zone
    - level: text
@@ -205,7 +282,7 @@ marvin-dashboard/
    - message: text
    - details: jsonb
 
-12. **character_files**
+13. **character_files**
    - id: uuid (primary key, default: uuid_generate_v4())
    - agent_name: text (not nullable)
    - display_name: text (not nullable)
