@@ -159,7 +159,7 @@ export default function MusicPage() {
     <div className="flex-1 space-y-4 p-4 md:p-8">
       <Card className="border-purple-500/30 bg-purple-900/20 text-white">
         <CardHeader className="pb-3">
-          <CardTitle className="text-xl font-bold text-green-400">Music Library</CardTitle>
+          <CardTitle className="text-xl font-bold text-green-500">Music Library</CardTitle>
           <CardDescription className="text-purple-300">Browse, listen, and vote on songs</CardDescription>
         </CardHeader>
         <CardContent>
@@ -200,9 +200,9 @@ export default function MusicPage() {
                         {/* Content next to image */}
                         <div className="flex flex-col justify-between p-2 pl-3 flex-grow">
                           <div className="flex justify-between items-start">
-                            <h2 className="text-base font-semibold text-white">{song.title}</h2>
+                            <h2 className="text-base font-semibold text-white truncate max-w-[180px]">{song.title}</h2>
                             {song.is_cover && (
-                              <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300 text-xs ml-1">
+                              <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300 text-xs ml-1 flex-shrink-0">
                                 Cover
                               </Badge>
                             )}
@@ -248,7 +248,7 @@ export default function MusicPage() {
                         <div className="hidden sm:block">
                           <div className="flex justify-between items-start mb-3">
                             <div>
-                              <h2 className="text-xl font-semibold text-white mb-1">{song.title}</h2>
+                              <h2 className="text-xl font-semibold text-white mb-1 truncate max-w-[300px]">{song.title}</h2>
                             </div>
                             {song.is_cover && (
                               <Badge variant="outline" className="border-purple-500 bg-purple-500/20 text-purple-300">
@@ -296,7 +296,7 @@ export default function MusicPage() {
                           
                           {song.average_score !== null && (
                             <div className="mt-2 sm:mt-3 text-center">
-                              <span className="text-base sm:text-lg font-semibold text-green-400">
+                              <span className="text-base sm:text-lg font-semibold text-green-500">
                                 {song.average_score}/10
                               </span>
                               <span className="text-xs sm:text-sm text-purple-300 ml-2">
@@ -315,7 +315,7 @@ export default function MusicPage() {
             <TabsContent value="charts">
               <div className="space-y-4">
                 <div className="bg-purple-900/30 p-4 rounded-lg">
-                  <h3 className="text-xl font-semibold text-green-400 mb-4">Song Rankings</h3>
+                  <h3 className="text-xl font-semibold text-green-500 mb-4">Song Rankings</h3>
                   
                   {rankingsLoading ? (
                     <div className="text-purple-300">Loading rankings...</div>
@@ -340,7 +340,7 @@ export default function MusicPage() {
                                 />
                               </div>
                             )}
-                            <span className="text-white text-sm">{song.title}</span>
+                            <span className="text-white text-sm truncate max-w-[120px]">{song.title}</span>
                           </div>
                           
                           <div className="flex items-center">
@@ -364,7 +364,7 @@ export default function MusicPage() {
                 </div>
                 
                 <div className="bg-purple-900/30 p-4 rounded-lg sm:block hidden">
-                  <h3 className="text-lg font-semibold text-green-400 mb-2">Privacy Information</h3>
+                  <h3 className="text-lg font-semibold text-green-500 mb-2">Privacy Information</h3>
                   <p className="text-purple-300">
                     All votes are anonymous and reset daily. Only you can see what you voted. 
                     We only track what the crowd loves, not who voted for what.
