@@ -38,15 +38,15 @@ export function SongVote({ songId, onVote }: SongVoteProps) {
   };
   
   return (
-    <div className="space-y-2">
+    <div className="space-y-1 sm:space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-purple-300">Rate this song</span>
+        <span className="text-xs sm:text-sm text-purple-300">Rate this song</span>
         {userVote !== null && (
-          <span className="text-sm text-purple-300">Your vote today: {userVote}</span>
+          <span className="text-xs sm:text-sm text-purple-300">Your vote: {userVote}</span>
         )}
       </div>
       
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <Slider
           value={[score]}
           min={0}
@@ -55,19 +55,22 @@ export function SongVote({ songId, onVote }: SongVoteProps) {
           onValueChange={(value) => setScore(value[0])}
           className="flex-1"
         />
-        <span className="text-lg font-medium text-white min-w-[2rem] text-center">{score}</span>
+        <span className="text-base sm:text-lg font-medium text-white min-w-[1.5rem] sm:min-w-[2rem] text-center">{score}</span>
       </div>
       
       <Button 
         onClick={handleVote}
         disabled={isSubmitting || userVote === score}
-        className="w-full bg-purple-700 hover:bg-purple-600"
+        className="w-full bg-purple-700 hover:bg-purple-600 py-1 sm:py-2 text-sm sm:text-base"
       >
         {userVote === null ? "Submit Vote" : "Update Vote"}
       </Button>
       
-      <p className="text-xs text-purple-400 text-center">
+      <p className="text-xs text-purple-400 text-center hidden sm:block">
         Private & resets daily. All votes are anonymous.
+      </p>
+      <p className="text-[10px] text-purple-400 text-center sm:hidden">
+        Private & resets daily
       </p>
     </div>
   );
