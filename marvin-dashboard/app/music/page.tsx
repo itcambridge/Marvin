@@ -273,7 +273,9 @@ export default function MusicPage() {
                         {showLyrics[song.id] && (
                           <div className="mb-3">
                             <h3 className="text-white font-semibold mb-1 text-sm sm:text-base sm:mb-2">Lyrics:</h3>
-                            <p className="text-purple-300 whitespace-pre-line text-sm sm:text-base">{song.lyrics}</p>
+                            <div className="max-h-40 sm:max-h-60 overflow-y-auto pr-1 custom-scrollbar">
+                              <p className="text-purple-300 whitespace-pre-line text-sm sm:text-base">{song.lyrics}</p>
+                            </div>
                           </div>
                         )}
 
