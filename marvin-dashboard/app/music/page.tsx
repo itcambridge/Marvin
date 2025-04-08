@@ -163,13 +163,13 @@ export default function MusicPage() {
           <CardDescription className="text-purple-300">Browse, listen, and vote on songs</CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="library" className="mb-6">
-            <TabsList className="bg-purple-900/30">
-              <TabsTrigger value="library">Library</TabsTrigger>
-              <TabsTrigger value="rankings">Rankings</TabsTrigger>
+          <Tabs defaultValue="charts" className="mb-6">
+            <TabsList className="bg-purple-900/30 w-full sm:w-auto">
+              <TabsTrigger value="vote" className="uppercase font-bold text-sm w-1/2 sm:w-auto">Vote</TabsTrigger>
+              <TabsTrigger value="charts" className="uppercase font-bold text-sm w-1/2 sm:w-auto">Charts</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="library">
+            <TabsContent value="vote">
               {loading && <div className="text-purple-300">Loading songs...</div>}
               {error && <div className="text-red-500">{error}</div>}
               {!loading && !error && (
@@ -312,10 +312,10 @@ export default function MusicPage() {
               )}
             </TabsContent>
             
-            <TabsContent value="rankings">
+            <TabsContent value="charts">
               <div className="space-y-4">
                 <div className="bg-purple-900/30 p-4 rounded-lg">
-                  <h3 className="text-lg font-semibold text-green-400 mb-4">Song Rankings</h3>
+                  <h3 className="text-xl font-semibold text-green-400 mb-4">Song Rankings</h3>
                   
                   {rankingsLoading ? (
                     <div className="text-purple-300">Loading rankings...</div>
@@ -326,44 +326,30 @@ export default function MusicPage() {
                       {rankings.map((song, index) => (
                         <div 
                           key={song.id}
-                          className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-purple-950/50 rounded-lg"
+                          className="flex items-center justify-between p-3 bg-purple-950/50 rounded-lg"
                         >
-                          {/* Top row (mobile) / Left side (desktop) */}
                           <div className="flex items-center">
-                            <span className="text-base sm:text-lg font-bold text-purple-300 mr-2 sm:mr-4">#{index + 1}</span>
-                            <div className="flex items-center">
-                              {song.image_url && (
-                                <div className="relative w-10 h-10 sm:w-12 sm:h-12 mr-2 sm:mr-3 rounded overflow-hidden">
-                                  <Image
-                                    src={song.image_url}
-                                    alt={song.title}
-                                    fill
-                                    className="object-cover"
-                                  />
-                                </div>
-                              )}
-                              <span className="text-white text-sm sm:text-base">{song.title}</span>
-                            </div>
+                            <span className="text-base font-bold text-purple-300 mr-3">#{index + 1}</span>
+                            {song.image_url && (
+                              <div className="relative w-10 h-10 mr-3 rounded overflow-hidden">
+                                <Image
+                                  src={song.image_url}
+                                  alt={song.title}
+                                  fill
+                                  className="object-cover"
+                                />
+                              </div>
+                            )}
+                            <span className="text-white text-sm">{song.title}</span>
                           </div>
                           
-                          {/* Bottom row (mobile) / Right side (desktop) */}
-                          <div className="flex items-center justify-between sm:justify-end mt-2 sm:mt-0">
-                            <div className="flex items-center">
-                              <span className="text-base sm:text-lg font-semibold text-green-400">
-                                {song.average_score}/10
-                              </span>
-                              <span className="text-xs sm:text-sm text-purple-300 ml-1 sm:ml-2">
-                                ({song.vote_count})
-                              </span>
-                            </div>
-                            {song.audio_url && (
-                              <button
-                                onClick={() => handlePlay(song.id)}
-                                className="ml-4 bg-purple-800/50 hover:bg-purple-700/50 text-white px-2 sm:px-3 py-1 rounded-lg transition-colors text-xs sm:text-sm"
-                              >
-                                {currentlyPlaying === song.id ? 'Pause' : 'Play'}
-                              </button>
-                            )}
+                          <div className="flex items-center">
+                            <span className="text-base font-semibold text-green-500">
+                              {song.average_score}/10
+                            </span>
+                            <span className="text-xs text-purple-300 ml-1">
+                              ({song.vote_count === 1 ? '1' : song.vote_count})
+                            </span>
                             <audio
                               id={`audio-${song.id}`}
                               src={song.audio_url}
@@ -377,7 +363,7 @@ export default function MusicPage() {
                   )}
                 </div>
                 
-                <div className="bg-purple-900/30 p-4 rounded-lg">
+                <div className="bg-purple-900/30 p-4 rounded-lg sm:block hidden">
                   <h3 className="text-lg font-semibold text-green-400 mb-2">Privacy Information</h3>
                   <p className="text-purple-300">
                     All votes are anonymous and reset daily. Only you can see what you voted. 

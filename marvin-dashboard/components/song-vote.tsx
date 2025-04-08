@@ -55,13 +55,13 @@ export function SongVote({ songId, onVote }: SongVoteProps) {
           onValueChange={(value) => setScore(value[0])}
           className="flex-1"
         />
-        <span className="text-base sm:text-lg font-medium text-white min-w-[1.5rem] sm:min-w-[2rem] text-center">{score}</span>
+        <span className="text-base sm:text-lg font-medium text-green-500 min-w-[1.5rem] sm:min-w-[2rem] text-center">{score}</span>
       </div>
       
       <Button 
         onClick={handleVote}
         disabled={isSubmitting || userVote === score}
-        className="w-full bg-purple-700 hover:bg-purple-600 py-1 sm:py-2 text-sm sm:text-base"
+        className="w-full bg-purple-800 hover:bg-purple-700 py-1 sm:py-2 text-sm sm:text-base"
       >
         {userVote === null ? "Submit Vote" : "Update Vote"}
       </Button>
