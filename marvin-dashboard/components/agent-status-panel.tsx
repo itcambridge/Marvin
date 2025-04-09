@@ -40,10 +40,10 @@ const AGENT_ROLES: { [key: string]: string } = {
 };
 
 const AGENT_AVATARS: { [key: string]: string } = {
-  "Yona": "/Yona_Avatar.jpg",
-  "Angus": "/Angus_Avatar.jpg",
-  "Mr Kim": "/Mr_Kim_Avatar.jpg",
-  "Nanny Noo": "/Nanny_Noo_Avatar.jpg",
+  "Yona": "/Yona_Avatar-nobg.png",
+  "Angus": "/Angus_Avatar-nobg.png",
+  "Mr Kim": "/Mr_Kim_Avatar-nobg.png",
+  "Nanny Noo": "/Nanny_Noo_Avatar-nobg.png",
   // Fallbacks for other agents if needed
   "Luna": "",
   "Max": ""
@@ -133,7 +133,7 @@ export default function AgentStatusPanel() {
               className="flex items-center justify-between rounded-lg border border-purple-500/30 bg-purple-950/50 p-3"
             >
               <div className="flex items-center gap-3">
-                <Avatar>
+              <Avatar className="size-12">
                   <AvatarImage src={AGENT_AVATARS[agent.name]} alt={agent.name} />
                   <AvatarFallback className="bg-purple-700">{agent.name.substring(0, 2)}</AvatarFallback>
                 </Avatar>

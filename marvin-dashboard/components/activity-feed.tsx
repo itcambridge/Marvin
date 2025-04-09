@@ -18,6 +18,19 @@ interface ActivityLog {
   timestamp: string;
 }
 
+// Map to convert regular avatar URLs to no-background PNG versions
+const AGENT_AVATARS_NOBG: { [key: string]: string } = {
+  "/Yona_Avatar.jpg": "/Yona_Avatar-nobg.png",
+  "/Angus_Avatar.jpg": "/Angus_Avatar-nobg.png",
+  "/Mr_Kim_Avatar.jpg": "/Mr_Kim_Avatar-nobg.png",
+  "/Nanny_Noo_Avatar.jpg": "/Nanny_Noo_Avatar-nobg.png"
+};
+
+// Helper function to get the no-background version of an avatar URL
+function getNoBgAvatar(avatarUrl: string): string {
+  return AGENT_AVATARS_NOBG[avatarUrl] || avatarUrl;
+}
+
 export default function ActivityFeed() {
   const [activities, setActivities] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -92,8 +105,8 @@ export default function ActivityFeed() {
                 key={activity.id}
                 className="flex items-start gap-3 rounded-lg border border-purple-500/30 bg-purple-950/50 p-3"
               >
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={activity.agent_avatar} alt={activity.agent_name} />
+                <Avatar className="h-12 w-12">
+                  <AvatarImage src={getNoBgAvatar(activity.agent_avatar)} alt={activity.agent_name} />
                   <AvatarFallback className="bg-purple-700">
                     {activity.agent_name.substring(0, 2)}
                   </AvatarFallback>
