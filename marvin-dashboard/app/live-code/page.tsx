@@ -6,11 +6,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { format } from 'date-fns';
 import { SidebarProvider } from "@/components/ui/sidebar";
 import DashboardSidebar from "@/components/dashboard-sidebar";
 import DashboardHeader from "@/components/dashboard-header";
 import { Code } from "lucide-react";
+
+// Map agent names directly to their no-background PNG avatars
+const AGENT_AVATARS: { [key: string]: string } = {
+  "Yona": "/Yona_Avatar-nobg.png",
+  "Angus": "/Angus_Avatar-nobg.png"
+};
 
 interface LogEntry {
   id: number;
@@ -185,9 +192,17 @@ export default function LiveCodePage() {
       <Card className="border-purple-500/30 bg-purple-900/20 text-white">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-xl font-bold text-green-400">Live Code</CardTitle>
-              <CardDescription className="text-purple-300">AI agent internal processes</CardDescription>
+            <div className="flex items-center gap-4">
+              <Avatar className="h-12 w-12">
+                <AvatarImage src={AGENT_AVATARS[activeTab === "yona" ? "Yona" : "Angus"]} alt={activeTab === "yona" ? "Yona" : "Angus"} />
+                <AvatarFallback className="bg-purple-700">
+                  {activeTab === "yona" ? "Yo" : "An"}
+                </AvatarFallback>
+              </Avatar>
+              <div>
+                <CardTitle className="text-xl font-bold text-green-400">Live Code</CardTitle>
+                <CardDescription className="text-purple-300">AI agent internal processes</CardDescription>
+              </div>
             </div>
           </div>
         </CardHeader>

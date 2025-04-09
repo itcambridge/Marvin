@@ -6,9 +6,24 @@ import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import DashboardSidebar from "@/components/dashboard-sidebar";
 import DashboardHeader from "@/components/dashboard-header";
+
+// Map agent names directly to their no-background PNG avatars
+const AGENT_AVATARS: { [key: string]: string } = {
+  "yona": "/Yona_Avatar-nobg.png",
+  "Yona": "/Yona_Avatar-nobg.png",
+  "angus": "/Angus_Avatar-nobg.png",
+  "Angus": "/Angus_Avatar-nobg.png",
+  "mr kim": "/Mr_Kim_Avatar-nobg.png",
+  "Mr Kim": "/Mr_Kim_Avatar-nobg.png",
+  "nanny noo": "/Nanny_Noo_Avatar-nobg.png",
+  "Nanny Noo": "/Nanny_Noo_Avatar-nobg.png",
+  "system": "/system-Avatar-nobg.png",
+  "System": "/system-Avatar-nobg.png"
+};
 
 interface CharacterFile {
   id: string;
@@ -214,8 +229,16 @@ export default function CharactersPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {characters.map((character) => (
             <Card key={character.id} className="border-purple-500/30 bg-purple-900/20 text-white">
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
+              <CardHeader className="pb-3 flex flex-col items-center">
+                <div className="mb-3">
+                  <Avatar className="h-24 w-24">
+                    <AvatarImage src={AGENT_AVATARS[character.agent_name] || ''} alt={character.agent_name} />
+                    <AvatarFallback className="bg-purple-700 text-lg">
+                      {character.display_name.substring(0, 2)}
+                    </AvatarFallback>
+                  </Avatar>
+                </div>
+                <div className="flex items-center justify-between w-full">
                   <CardTitle className="text-xl font-bold text-green-400">{character.display_name}</CardTitle>
                   <Badge
                     variant="outline"
@@ -224,7 +247,7 @@ export default function CharactersPage() {
                     {character.is_active ? 'Active' : 'Inactive'}
                   </Badge>
                 </div>
-                <CardDescription className="text-purple-300">
+                <CardDescription className="text-purple-300 mt-1">
                   Agent: {character.agent_name}
                 </CardDescription>
               </CardHeader>

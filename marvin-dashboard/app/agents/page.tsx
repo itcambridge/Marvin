@@ -43,6 +43,14 @@ const AGENT_ROLES: { [key: string]: string } = {
   "Nanny Noo": "Visual Artist"
 };
 
+const AGENT_AVATARS: { [key: string]: string } = {
+  "Yona": "/Yona_Avatar-nobg.png",
+  "Angus": "/Angus_Avatar-nobg.png",
+  "Mr Kim": "/Mr_Kim_Avatar-nobg.png",
+  "Nanny Noo": "/Nanny_Noo_Avatar-nobg.png",
+  "System": "/system-Avatar-nobg.png"
+};
+
 export default function AgentsPage() {
   const [agents, setAgents] = useState<{ [key: string]: Agent }>({});
   const [loading, setLoading] = useState(true);
@@ -70,7 +78,7 @@ export default function AgentsPage() {
             agentMap[task.assigned_to] = {
               name: task.assigned_to,
               role: AGENT_ROLES[task.assigned_to] || 'Team Member',
-              avatar: '/placeholder.svg',
+              avatar: AGENT_AVATARS[task.assigned_to] || '/placeholder.svg',
               tasks: [],
               activeTask: undefined
             };
@@ -140,7 +148,7 @@ export default function AgentsPage() {
                       <div className="flex items-start gap-6">
                         {/* Agent Profile */}
                         <div className="flex items-center gap-4">
-                          <Avatar className="h-16 w-16">
+                          <Avatar className="h-24 w-24">
                             <AvatarImage src={agent.avatar} alt={agent.name} />
                             <AvatarFallback className="bg-purple-700 text-lg">
                               {agent.name.substring(0, 2)}

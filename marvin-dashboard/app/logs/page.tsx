@@ -22,6 +22,15 @@ interface ActivityLog {
   timestamp: string;
 }
 
+// Map agent names directly to their no-background PNG avatars
+const AGENT_AVATARS: { [key: string]: string } = {
+  "Yona": "/Yona_Avatar-nobg.png",
+  "Angus": "/Angus_Avatar-nobg.png",
+  "Mr Kim": "/Mr_Kim_Avatar-nobg.png",
+  "Nanny Noo": "/Nanny_Noo_Avatar-nobg.png",
+  "System": "/system-Avatar-nobg.png"
+};
+
 const CATEGORIES = {
   "task": "Task Activity",
   "content": "Content Updates",
@@ -72,6 +81,7 @@ export default function LogsPage() {
         if (error) {
           throw error;
         }
+
 
         setLogs(data || []);
         setLoading(false);
@@ -174,8 +184,8 @@ export default function LogsPage() {
                         >
                           <CardContent className="p-4">
                             <div className="flex items-start gap-4">
-                              <Avatar className="h-8 w-8">
-                                <AvatarImage src={log.agent_avatar} alt={log.agent_name} />
+                              <Avatar className="h-12 w-12">
+                                <AvatarImage src={AGENT_AVATARS[log.agent_name] || ''} alt={log.agent_name} />
                                 <AvatarFallback className="bg-purple-700">
                                   {log.agent_name.substring(0, 2)}
                                 </AvatarFallback>
